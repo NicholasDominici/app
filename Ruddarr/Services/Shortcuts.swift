@@ -7,11 +7,13 @@ struct Shortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: SearchMovieIntent(),
             phrases: [
+                "Look up movie in \(.applicationName)",
                 "Search for movie in \(.applicationName)",
+                "Find movie in \(.applicationName)",
                 "Add movie to \(.applicationName)",
             ],
-            shortTitle: "Add Movie",
-            systemImageName: "plus"
+            shortTitle: "Look Up Movie",
+            systemImageName: "magnifyingglass"
         )
 
         AppShortcut(

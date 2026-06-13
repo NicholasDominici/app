@@ -22,36 +22,32 @@ struct OpenAppIntent: OpenIntent {
     }
 }
 
-struct SearchMovieIntent: AppIntent {
-    static let title: LocalizedStringResource = "Search for Movie"
-    static let openAppWhenRun: Bool = true
+@AppIntent(schema: .system.search)
+struct SearchMovieIntent: ShowInAppSearchResultsIntent {
+    static let title: LocalizedStringResource = "Look Up Movie"
+    static let description = IntentDescription("Open Ruddarr to search Radarr for a movie by title, TMDB ID, or IMDb ID.")
 
-    @Parameter(title: "Title")
-    var name: String?
+    static var searchScopes: [StringSearchScope] {
+        [.movies]
+    }
+
+    var criteria: StringSearchCriteria
 
     static var parameterSummary: some ParameterSummary {
-        Summary("Search for movie with \(\.$name)")
+        Summary("Look up \(\.$criteria) in Ruddarr")
     }
 
     @MainActor
-    func perform() async throws -> some IntentResult {
-        var query: String = ""
+    func perform() async throws -> some IntentResult & ProvidesDialog {
+        let query = criteria.term.trimmed()
 
-        if let movieTitle = name, !movieTitle.isEmpty {
-            query = movieTitle.trimmed()
-        }
+        dependencies.quickActions.openMovieSearch(query)
 
-        dependencies.router.moviesPath = .init()
+        let dialog: IntentDialog = query.isEmpty
+            ? "Opening movie search in Ruddarr."
+            : "Searching movies for \(query) in Ruddarr."
 
-        try? await Task.sleep(for: .milliseconds(50))
-
-        dependencies.router.moviesPath.append(
-            MoviesPath.search(query)
-        )
-
-        dependencies.router.selectedTab = .movies
-
-        return .result()
+        return .result(dialog: dialog)
     }
 }
 

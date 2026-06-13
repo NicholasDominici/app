@@ -18,14 +18,16 @@
         }
       }
     },
-    "Search for movie in ${applicationName}" : {
+    "Look up movie in ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "en" : {
           "stringSet" : {
             "state" : "new",
             "values" : [
+              "Look up movie in ${applicationName}",
               "Search for movie in ${applicationName}",
+              "Find movie in ${applicationName}",
               "Add movie to ${applicationName}"
             ]
           }
